@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LoanVerify Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="admin-container">
+
+    <a href="/logout" class="logout-btn"> Logout </a>
+    <h1 class="admin-title">
+        LoanVerify Admin Dashboard
+    </h1>
+    <div class="admin-cards">
+        <div class="admin-box">
+            <h2>Total Users</h2>
+            <p>{{ users|length }}</p>
+        </div>
+        <div class="admin-box">
+            <h2>Loan Requests</h2>
+            <p>{{ applications|length }}</p>
+        </div>
+    </div>
+    <div class="table-container">
+        <h2>Loan Applications</h2>
+        <table>
+
+     <tr>
+
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Employment</th>
+
+        <th>Passport</th>
+        <th>Aadhaar</th>
+        <th>PAN</th>
+        <th>Statement</th>
+
+        <th>Status</th>
+        <th>Actions</th>
+
+     </tr>
+
+     {% for app in applications %}
+
+     <tr>
+
+        <td>{{ app.fullname }}</td>
+
+        <td>₹{{ app.salary }}</td>
+
+        <td>{{ app.employment }}</td>
+
+        <!-- DOCUMENT LINKS -->
+
+        <td>
+
+            <a href="/uploads/{{ app.passport }}"
+            target="_blank">
+
+                Passport
+
+            </a>
+
+        </td>
+
+        <td>
+
+            <a href="/uploads/{{ app.aadhaar }}"
+            target="_blank">
+
+                Aadhaar
+
+            </a>
+
+        </td>
+
+        <td>
+
+            <a href="/uploads/{{ app.pan }}"
+            target="_blank">
+
+                PAN
+
+            </a>
+
+        </td>
+
+        <td>
+
+            <a href="/uploads/{{ app.statement }}"
+            target="_blank">
+
+                Statement
+
+            </a>
+
+        </td>
+
+        <!-- STATUS -->
+
+        <td>
+
+        {% if app.status == "Approved" %}
+
+            <span class="approved">
+
+                Approved
+
+            </span>
+
+        {% elif app.status == "Rejected" %}
+
+            <span class="rejected">
+
+                Rejected
+
+            </span>
+
+        {% else %}
+
+            <span class="pending">
+
+                Pending
+
+            </span>
+
+        {% endif %}
+
+        </td>
+
+        <!-- ACTION BUTTONS -->
+
+        <td class="action-buttons">
+
+            <a href="/approve/{{ app._id }}"class="approve-btn">Approve</a>
+
+            <a href="/reject/{{ app._id }}"class="reject-btn">Reject</a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+    </div>
+</div>
+</body>
+</html>

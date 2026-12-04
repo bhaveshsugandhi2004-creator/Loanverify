@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>LoanVerify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo-box">
+        <div class="logo-icon">🏦</div>
+        <div>
+            <h2>LOANVERIFY</h2>
+            <p>Instant Loan Verification</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact Us</a>
+        <a href="/signup" class="signup-btn">Create Account</a>
+        <a href="/status"class="btn">Check Loan Status</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="badge">
+    Secure • Instant • Verified
+</div>
+
+<h1>
+    Instant Loan Verification
+</h1>
+
+<h2>
+    Secure-Simple-Instant
+</h2>
+
+<p>
+   Welcome to our Loan Verification Portal — a secure and fast platform designed
+   to simplify loan eligibility checks and document verification.
+</p>
+<a href="/signup" class="main-btn">Create Account</a>
+
+</div>
+
+<div class="hero-right">
+
+<div class="signup-card">
+
+<h3>Create Your Account</h3>
+
+<form action="/signup" method="POST">
+
+<div class="input-group">
+<input type="text" name="fullname" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+<input type="password" name="password" placeholder="Create Password" required>
+</div>
+
+<button type="submit" class="main-btn full-btn">
+Signup
+</button>
+
+<p class="login-text">
+Already have an account?
+<a href="/login">Login</a>
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="services" id="services">
+
+<div class="services-layout">
+
+    <!-- LEFT IMAGES -->
+
+    <div class="left-images">
+
+        <img src="{{ url_for('static', filename='images/bank1.jpg') }}">
+
+        <img src="{{ url_for('static', filename='images/bank2.jpg') }}">
+
+        <img src="{{ url_for('static', filename='images/bank3.jpg') }}">
+
+        <img src="{{ url_for('static', filename='images/bank4.jpg') }}">
+
+    </div>
+
+    <!-- RIGHT SERVICES -->
+
+    <div class="right-services">
+
+        <h2 class="section-title">
+            OUR SERVICES
+        </h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Instant Loan Verification</h3>
+                <p>Verify loan eligibility instantly.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Document Upload</h3>
+                <p>Securely upload documents.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Data Privacy & Security</h3>
+                <p>All user information and documents are protected.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Fast Approval </h3>
+                <p>Quick verification and approval process.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Have questions regarding loan verification or account creation?
+            Our support team is here to help you anytime.
+        </p>
+
+        <div class="contact-box">
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>bhaveshsug2004@gmail.com</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <h3>Phone</h3>
+                <p>+91 8109774037</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <h3>Address</h3>
+                <p>Burhanpur, Madhya Pradesh, India</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>LOANVERIFY</h2>
+
+        <p>
+            Secure • Simple • Instant Loan Verification System
+        </p>
+
+        <div class="social-icons">
+
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-twitter"></i></a>
+
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 LoanVerify. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</body>
+</html>

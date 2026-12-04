@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="upload-container">
+
+<h1>Loan Verification & KYC</h1>
+
+<form action="/verify" method="POST" enctype="multipart/form-data">
+    
+<input type="text" name="fullname" placeholder="Full Name" required>
+
+<input type="number" name="age" placeholder="Age" required>
+
+<input type="number" name="salary" placeholder="Monthly Salary" required>
+
+<input type="text" name="employment" placeholder="Employment Type" required>
+
+<label>Upload Passport Photo</label>
+<input type="file" name="passport_photo" required>
+
+<label>Upload Aadhaar Card</label>
+<input type="file" name="aadhaar_card" required>
+
+<label>Upload PAN Card</label>
+<input type="file" name="pan_card" required>
+
+<label>Upload Bank Statement</label>
+<input type="file" name="bank_statement" required>
+
+<button class="full-btn"> Check Eligibility </button>
+</form>
+
+</div>
+
+</body>
+</html>

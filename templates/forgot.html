@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Forgot Password</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <h2>Forgot Password</h2>
+
+    <form method="POST">
+
+        <input type="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+        <button type="submit"
+        class="full-btn">
+
+            Get Password
+
+        </button>
+
+    </form>
+
+    {% if message %}
+
+    <div class="popup success-popup">
+
+        {{ message }}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

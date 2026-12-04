@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Loan Activity</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="activity-page">
+
+    <div class="activity-header">
+
+        <h1>
+
+            Loan Activity Timeline
+
+        </h1>
+
+        <a href="/dashboard"
+        class="back-btn">
+
+            Back Dashboard
+
+        </a>
+
+    </div>
+
+    <div class="timeline">
+
+        <!-- STEP 1 -->
+
+        <div class="timeline-box completed">
+
+            <div class="circle">
+
+                ✓
+
+            </div>
+
+            <div class="timeline-content">
+
+                <h2>
+
+                    Application Submitted
+
+                </h2>
+
+                <p>
+
+                    Your loan application has been successfully submitted.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STEP 2 -->
+
+        <div class="timeline-box completed">
+
+            <div class="circle">
+
+                ✓
+
+            </div>
+
+            <div class="timeline-content">
+
+                <h2>
+
+                    Documents Uploaded
+
+                </h2>
+
+                <p>
+
+                    Aadhaar, PAN and salary documents uploaded successfully.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STEP 3 -->
+
+        <div class="timeline-box processing">
+
+            <div class="circle">
+
+                ⏳
+
+            </div>
+
+            <div class="timeline-content">
+
+                <h2>
+
+                    Verification In Progress
+
+                </h2>
+
+                <p>
+
+                    Admin is verifying your uploaded documents.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STEP 4 -->
+
+        {% if application.status == "Approved" %}
+
+<div class="timeline-box approved">
+
+    <h2>
+        Loan Approved
+    </h2>
+
+    <p>
+        Congratulations! Your loan application has been approved.
+    </p>
+
+</div>
+
+{% elif application.status == "Rejected" %}
+
+<div class="timeline-box rejected">
+
+    <h2>
+        Loan Rejected
+    </h2>
+
+    <p>
+        Sorry, your loan application was rejected.
+    </p>
+
+</div>
+
+{% else %}
+
+<div class="timeline-box pending">
+
+    <h2>
+        Loan Decision Pending
+    </h2>
+
+    <p>
+        Approval or rejection decision will appear here.
+    </p>
+
+</div>
+
+{% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

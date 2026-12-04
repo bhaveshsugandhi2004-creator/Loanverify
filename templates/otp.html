@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>OTP Verification</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <h2>OTP Verification</h2>
+
+    <form method="POST">
+
+        <input type="text"
+        name="otp"
+        placeholder="Enter OTP"
+        required>
+
+        <button type="submit"
+        class="full-btn">
+
+            Verify OTP
+
+        </button>
+
+    </form>
+
+    {% if message %}
+
+    <div class="popup reject-popup">
+
+        {{ message }}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

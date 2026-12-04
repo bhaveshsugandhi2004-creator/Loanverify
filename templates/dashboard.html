@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% if result %}
+    <div class="result-box">
+
+        <h2>
+
+            Loan Status : {{ result }}
+
+        </h2>
+
+        <p>
+
+            {{ message }}
+
+        </p>
+
+    </div>
+    {% endif %}
+
+    <!-- WELCOME -->
+
+    <h1>
+
+        Welcome {{ application.fullname }}
+
+    </h1>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards-grid">
+
+        <!-- LOAN AMOUNT -->
+
+        <div class="dashboard-card loan-card">
+
+            <h3>
+
+                Eligible Loan Amount
+
+            </h3>
+
+            <h2>
+
+                ₹{{ application.loan_amount }}
+
+            </h2>
+
+            <p>
+
+                Maximum Loan Eligibility
+
+            </p>
+
+        </div>
+
+        <!-- LOAN STATUS -->
+
+        <div class="dashboard-card status-card">
+
+            <h3>
+
+                Loan Status
+
+            </h3>
+
+            <h2>
+
+                {{ application.status }}
+
+            </h2>
+
+            <p>
+
+                Current Application Status
+
+            </p>
+
+        </div>
+
+        <!-- EMI -->
+
+        <div class="dashboard-card emi-card">
+
+            <h3>
+
+                Monthly EMI
+
+            </h3>
+
+            <h2>
+
+                ₹{{ application.emi }}
+
+            </h2>
+
+            <p>
+
+                Estimated Monthly EMI
+
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-card cibil-card">
+
+            <h3>
+
+                Loan Tenure
+
+            </h3>
+
+            <h2>
+
+                {{ application.tenure}} 24 Months
+
+            </h2>
+
+            <p>
+
+                Repayment Duration
+
+            </p>
+
+        </div>
+
+        <!-- APPLICATION ID -->
+
+        <div class="dashboard-card app-card">
+
+            <h3>
+
+                Application ID
+
+            </h3>
+
+            <h2>
+
+                {{ application.application_id }}
+
+            </h2>
+
+            <p>
+
+                Track Your Application
+
+            </p>
+
+        </div>
+
+        <!-- APPROVAL PROGRESS -->
+
+        <div class="dashboard-card progress-card">
+
+            <h3>
+
+                Approval Progress
+
+            </h3>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill">
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Verification In Progress
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE SECTION -->
+
+    <div class="profile-section">
+
+        <h2>
+
+            User Profile
+
+        </h2>
+
+        <div class="profile-box">
+
+            <p>
+
+                <strong>Name:</strong>
+
+                {{ application.fullname }}
+
+            </p>
+
+            <p>
+
+                <strong>Email:</strong>
+
+                {{ application.email }}
+
+            </p>
+
+            <p>
+
+                <strong>Employment:</strong>
+
+                {{ application.employment }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a href="/loan_activity" class="btn">
+
+            Loan Activity
+
+        </a>
+
+        <a href="/status" class="main-btn">
+
+            Check Loan Status
+
+        </a>
+
+        <a href="/logout" class="logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

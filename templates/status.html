@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Loan Status</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <h2>Loan Application Status</h2>
+
+    <div class="popup
+
+    {% if application.status == 'Approved' %}
+
+        success-popup
+
+    {% elif application.status == 'Rejected' %}
+
+        reject-popup
+
+    {% else %}
+
+        pending-popup
+
+    {% endif %}">
+
+        {{ application.status }}
+
+    </div>
+
+    <br>
+
+    <a href="/dashboard" class="full-btn">
+        Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
